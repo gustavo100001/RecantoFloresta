@@ -1,6 +1,10 @@
-:root{--verde:#2f5233;--verde-2:#4d7a4f;--folha:#8aa57a;--bege:#f4eee2;--areia:#e6dcc7;--marrom:#6b4a2f;--branco:#fff;--texto:#2b2a25;--raio:14px}
+:root{color-scheme: only light;
+  --darkreader-neutral-background: #f4eee2;
+  --darkreader-neutral-text: #2b2a25; --verde:#2f5233;--verde-2:#4d7a4f;--folha:#8aa57a;--bege:#f4eee2;--areia:#e6dcc7;--marrom:#6b4a2f;--branco:#fff;--texto:#2b2a25;--raio:14px}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth; background: var(--bege);
+  color-scheme: only light;
+}
 body{font:17px/1.65 "Nunito Sans",system-ui,sans-serif;color:var(--texto);background:var(--bege)}
 img,video{max-width:100%;display:block}
 h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.15;color:var(--verde)}
@@ -24,13 +28,16 @@ nav a{text-decoration:none;font-weight:600}
 nav a[aria-current=page]{border-bottom:2px solid var(--marrom)}
 .menu-btn{display:none;background:none;border:0;padding:.5rem;cursor:pointer}
 .menu-btn span{display:block;width:26px;height:2px;background:var(--verde);margin:6px 0}
-@media(max-width:820px){.menu-btn{display:block}
-nav{position:absolute;left:0;right:0;top:100%;background:var(--bege);border-bottom:1px solid var(--areia);display:none;padding:1rem 4%}
-nav.aberto{display:block}nav ul{flex-direction:column;align-items:flex-start;gap:1rem}}
-.hero{position:relative;min-height:88vh;display:grid;align-items:end;color:#fff;padding:0;overflow:hidden;background:#222; width: min(1120px, 92%); margin: 0.1rem auto; border-radius: var(--raio); }
-.hero>img,.hero>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover; }
+@media(max-width:820px){
+  .menu-btn{display:block}
+  nav{position:absolute;left:0;right:0;top:100%;background:var(--bege);border-bottom:1px solid var(--areia);display:none;padding:1rem 4%}
+  nav.aberto{display:block}
+  nav ul{flex-direction:column;align-items:flex-start;gap:1rem}
+}
+.hero{position:relative;min-height:88vh;display:grid;align-items:end;color:#fff;padding:0;overflow:hidden;background:#222;width:min(1120px,92%);margin:0.8rem auto 0;border-radius:var(--raio)}
+.hero>img,.hero>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,38,22,.88),rgba(20,38,22,.25) 65%)}
-.hero .wrap{position:relative;z-index:1;padding:6rem 0 4rem;animation:sobe 1s ease both}
+.hero-conteudo{position:relative;z-index:1;padding:clamp(4rem,8vw,6rem) clamp(1.5rem,5vw,3.5rem) clamp(2.5rem,5vw,3.5rem);animation:sobe 1s ease both}
 .hero h1{color:#fff}.hero .slogan{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(1.4rem,3.5vw,2rem);margin:.5rem 0 1rem}
 .hero p{max-width:55ch}.acoes{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
 .hero .btn.claro{color:#fff;border-color:#fff}.hero .btn.claro:hover{background:#fff;color:var(--verde)}
@@ -70,3 +77,16 @@ footer h3{color:#fff;font-size:1.3rem;margin-bottom:.5rem}footer ul{list-style:n
 .flutuante{position:fixed;right:1rem;bottom:1rem;z-index:30;width:60px;height:60px;border-radius:50%;background:#1f7a4a;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 .flutuante svg{width:34px;fill:#fff}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.hero video{display:none}}
+.estrutura{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.2rem;margin-top:2rem}
+.item-est{background:var(--branco);padding:1.4rem;border-radius:var(--raio);border-left:4px solid var(--verde)}
+.item-est h3{font-size:1.35rem;margin-bottom:.4rem}
+.depoimentos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.4rem;margin-top:2rem;text-align:left}
+.dep-card{background:var(--bege);padding:1.5rem;border-radius:var(--raio);display:grid;gap:.8rem;border-top:4px solid var(--folha)}
+.estrelas{color:#d49a2a;font-size:1.15rem;letter-spacing:2px}
+.dep-card p{font-style:italic}
+.dep-card b{color:var(--verde);font-size:.95rem}
+
+.texto-legal{max-width:74ch}
+.texto-legal h2{font-size:1.7rem;margin:2rem 0 .6rem}
+.texto-legal h2:first-child{margin-top:0}
+.texto-legal ul{margin:.8rem 0 1rem 1.3rem;display:grid;gap:.5rem}
